@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 días contigo, Gabycita 💕</title>
+
+    <!-- Google Fonts: Playfair Display, Nunito, Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vino: {
+                            950: '#1a0d14',
+                            900: '#2b121e',
+                            800: '#3d1929',
+                            700: '#562238',
+                        },
+                        rosita: '#f4a7bb',
+                        champan: '#e8c582',
+                        crema: '#fff8f5',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo aterciopelado borgoña / vino oscuro */
+        body {
+            background: radial-gradient(circle at 20% 10%, #3a1726 0%, transparent 45%),
+                        radial-gradient(circle at 80% 85%, #2b121e 0%, transparent 50%),
+                        linear-gradient(155deg, #1a0d14 0%, #2b121e 55%, #1a0d14 100%);
+            background-attachment: fixed;
+            color: #fff8f5;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Canvas de partículas en el fondo */
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Guirnalda de lucecitas cálidas */
+        .fairy-lights {
+            position: relative;
+            width: 100%;
+            height: 36px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .fairy-wire {
+            position: absolute;
+            top: -16px;
+            left: -5%;
+            width: 110%;
+            height: 34px;
+            border-bottom: 1.5px solid rgba(243, 210, 153, 0.28);
+            border-radius: 50%;
+        }
+        .bulb {
+            width: 8px;
+            height: 11px;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            animation: twinkle 3.2s infinite ease-in-out;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 4px;
+            height: 3px;
+            background: rgba(243, 210, 153, 0.5);
+            border-radius: 1px;
+        }
+        .bulb.gold {
+            background: #ffe3a8;
+            box-shadow: 0 0 10px 2px rgba(243, 210, 153, 0.75);
+        }
+        .bulb.pink {
+            background: #ffc2d4;
+            box-shadow: 0 0 10px 2px rgba(244, 167, 187, 0.7);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Tarjetas / Puertas del calendario */
+        .door-card {
+            background: linear-gradient(145deg, rgba(61, 25, 41, 0.75), rgba(34, 14, 24, 0.88));
+            border: 1px solid rgba(243, 210, 153, 0.22);
+            backdrop-filter: blur(8px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.32s ease,
+                        border-color 0.32s ease,
+                        background 0.32s ease;
+            transform-style: preserve-3d;
+        }
+        .door-card:hover:not(.door-locked) {
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(243, 210, 153, 0.65);
+            box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55), 0 0 22px rgba(243, 210, 153, 0.2);
+        }
+        .door-card.door-opened {
+            background: linear-gradient(145deg, rgba(78, 30, 50, 0.82), rgba(45, 17, 30, 0.9));
+            border-color: rgba(244, 167, 187, 0.5);
+        }
+        .door-card.door-special {
+            background: linear-gradient(135deg, rgba(94, 34, 58, 0.9), rgba(54, 20, 35, 0.95));
+            border: 1.5px solid rgba(243, 210, 153, 0.78);
+            box-shadow: 0 0 24px rgba(243, 210, 153, 0.22);
+        }
+        .door-card.door-special:hover:not(.door-locked) {
+            box-shadow: 0 16px 34px -6px rgba(0, 0, 0, 0.6), 0 0 32px rgba(243, 210, 153, 0.42);
+        }
+        .door-card.door-locked {
+            opacity: 0.65;
+            cursor: not-allowed;
+            border-style: dashed;
+        }
+
+        /* Sello de lacre */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #f4a7bb, #b83b64 70%, #7a1d3d 100%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+        }
+
+        /* Estilo Ticket / Vale con muescas laterales */
+        .ticket-card {
+            position: relative;
+            background: linear-gradient(135deg, #fff9f2 0%, #fff2f5 55%, #fef6e8 100%);
+            border: 2px solid #e6be7d;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+        .ticket-notch-left,
+        .ticket-notch-right {
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background: #220e18;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+        .ticket-notch-left {
+            left: -13px;
+            box-shadow: inset -2px 0 0 #e6be7d;
+        }
+        .ticket-notch-right {
+            right: -13px;
+            box-shadow: inset 2px 0 0 #e6be7d;
+        }
+
+        /* Sello animado de ¡CANJEADO! */
+        @keyframes stampIn {
+            0% { opacity: 0; transform: scale(2.1) rotate(-18deg); }
+            65% { opacity: 1; transform: scale(0.92) rotate(-9deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-11deg); }
+        }
+        .stamp-redeemed {
+            animation: stampIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border: 3px double #b8325a;
+            color: #b8325a;
+            background: rgba(255, 248, 245, 0.9);
+            box-shadow: 0 4px 14px rgba(184, 50, 90, 0.2);
+        }
+
+        /* Animación de entrada de modal */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: modalPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Confeti / Explosión de corazones y estrellas */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 16px;
+            animation: burstFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes burstFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+            }
+        }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #180c12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4e2236;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #72324f;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rosita/30 selection:text-crema">
+
+    <!-- Canvas de fondo con partículas suaves -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Guirnalda de lucecitas cálidas -->
+    <div class="fairy-lights" aria-hidden="true">
+        <div class="fairy-wire"></div>
+        <div id="fairy-bulbs" class="flex justify-around items-start px-3 pt-2.5 max-w-7xl mx-auto"></div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-2">
+
+        <!-- Encabezado Romántico -->
+        <header class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <!-- Insignias Zodíaco + Canuto -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-vino-800/75 border border-champan/25 text-xs sm:text-sm text-champan/95 shadow-sm backdrop-blur-md">
+                    <span class="tracking-wide font-semibold">♊ Géminis × Cáncer ♋</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-vino-800/75 border border-rosita/30 text-xs sm:text-sm text-crema/90 shadow-sm backdrop-blur-md">
+                    <span>🐾 Con permiso de Canuto</span>
+                </div>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-crema drop-shadow-sm leading-tight">
+                24 días contigo, <span class="text-rosita italic">Gabycita</span> <span class="inline-block animate-pulse">💕</span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base md:text-lg text-crema/80 leading-relaxed font-normal max-w-2xl mx-auto">
+                Un calendario de adviento hecho para ti — con notas mías (prometo no pasarme de cursi) y vales para cuando nos veamos.
+            </p>
+        </header>
+
+        <!-- Barra de Estado y Controles -->
+        <section aria-label="Controles del calendario" class="mb-8 sm:mb-10">
+            <div class="bg-vino-900/75 border border-champan/20 rounded-2xl p-3.5 sm:p-4 backdrop-blur-md shadow-xl flex flex-col lg:flex-row items-center justify-between gap-4">
+                
+                <!-- Progreso -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 w-full lg:w-auto">
+                    <div class="flex items-center gap-2.5 bg-vino-950/60 px-3.5 py-2 rounded-xl border border-rosita/20">
+                        <span class="text-lg">✨</span>
+                        <div class="text-left leading-tight">
+                            <p id="opened-counter" class="text-sm font-bold text-champan">0 / 24 abiertos</p>
+                            <div class="w-32 sm:w-36 h-1.5 bg-vino-800 rounded-full mt-1 overflow-hidden">
+                                <div id="progress-bar" class="h-full bg-gradient-to-r from-rosita to-champan rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-vino-950/60 px-3.5 py-2 rounded-xl border border-champan/20">
+                        <span class="text-lg">🎟️</span>
+                        <span id="redeemed-counter" class="text-sm font-semibold text-crema/90">0 vales canjeados</span>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 w-full lg:w-auto">
+                    <!-- Mis Vales -->
+                    <button id="btn-my-vouchers" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rosita/25 to-champan/20 hover:from-rosita/35 hover:to-champan/30 border border-rosita/40 text-crema text-xs sm:text-sm font-semibold transition-all active:scale-95 flex items-center gap-1.5 shadow-sm">
+                        <span>🎟️ Mis Vales</span>
+                        <span id="vouchers-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rosita text-vino-950 font-bold">0</span>
+                    </button>
+
+                    <!-- Modo Libre vs Fecha Real -->
+                    <button id="btn-toggle-mode" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-vino-800/80 hover:bg-vino-700/80 border border-champan/30 text-champan text-xs sm:text-sm font-semibold transition-all active:scale-95 flex items-center gap-1.5">
+                        <span id="mode-icon">🔓</span>
+                        <span id="mode-text">Modo Libre</span>
+                    </button>
+
+                    <!-- Sonido -->
+                    <button id="btn-toggle-sound" type="button" title="Activar o silenciar sonido"
+                        class="p-2.5 rounded-xl bg-vino-800/80 hover:bg-vino-700/80 border border-champan/20 text-crema/90 text-sm transition-all active:scale-95"
+                        aria-label="Activar o silenciar sonido">
+                        <span id="sound-icon">🔔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuadrícula del Calendario (24 Casillas) -->
+        <main>
+            <div id="calendar-grid" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </main>
+
+        <!-- Pie de página -->
+        <footer class="mt-14 pt-6 border-t border-champan/15 text-center text-xs sm:text-sm text-crema/65">
+            <p class="mb-3">Hecho por Joan para Gabycita 💕 · Prohibido robarse a Canuto</p>
+            <button id="btn-reset" type="button"
+                class="text-[11px] text-crema/45 hover:text-rosita underline underline-offset-4 transition-colors">
+                Reiniciar calendario
+            </button>
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE CADA DÍA (Carta o Vale)           -->
+    <!-- ========================================== -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div id="day-modal-content" class="w-full max-w-lg relative modal-animate">
+            <!-- Inyectado dinámicamente -->
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE "MIS VALES"                       -->
+    <!-- ========================================== -->
+    <div id="vouchers-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="w-full max-w-2xl bg-vino-900 border border-champan/30 rounded-3xl shadow-2xl overflow-hidden modal-animate flex flex-col max-h-[85vh]">
+            <div class="px-6 py-4 bg-vino-950/70 border-b border-champan/20 flex items-center justify-between">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-champan">🎟️ Mis Vales Descubiertos</h2>
+                    <p class="text-xs sm:text-sm text-crema/70 mt-0.5">Todos sin fecha de vencimiento • Solo con Joan 💕</p>
+                </div>
+                <button id="close-vouchers-modal" type="button"
+                    class="w-9 h-9 rounded-full bg-vino-800 hover:bg-vino-700 text-crema flex items-center justify-center transition-colors">
+                    ✕
+                </button>
+            </div>
+            <div id="vouchers-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+                <!-- Inyectado dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE CONFIRMACIÓN (Reiniciar)          -->
+    <!-- ========================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="w-full max-w-sm bg-vino-900 border border-rosita/35 rounded-3xl p-6 text-center shadow-2xl modal-animate">
+            <div class="text-4xl mb-3">💌</div>
+            <h3 class="font-serif text-xl font-bold text-crema mb-2">¿Reiniciar el calendario?</h3>
+            <p class="text-sm text-crema/75 mb-6 leading-relaxed">
+                Se volverán a cerrar las 24 casillas y los vales volverán a estar sin canjear. ¿Segura, Gabycita?
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="cancel-reset" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-vino-800 hover:bg-vino-700 text-crema text-sm font-semibold transition-all">
+                    Cancelar
+                </button>
+                <button id="confirm-reset" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rosita to-champan text-vino-950 text-sm font-bold hover:opacity-95 transition-all">
+                    Sí, reiniciar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificaciones (reemplaza alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none w-[92%] max-w-md flex flex-col items-center gap-2"></div>
+
+    <script>
+        // =========================================================================
+        // 1. CONTENIDO EXACTO DE LOS 24 DÍAS
+        // =========================================================================
+        const CALENDAR_DAYS = [
+            {
+                day: 1,
+                type: 'nota',
+                icon: '☀️',
+                title: 'Buenos días, buenos buenos días',
+                text: 'Bueno, hice esto para ti. Capaz me quedó medio cursi (si me pasé me avisas), pero quería hacerte algo bonito. Tómalo con calma, abre uno cada día y ya sabes, cero excusas. Muak.'
+            },
+            {
+                day: 2,
+                type: 'vale',
+                code: 'GABY-02',
+                icon: '🍜',
+                title: 'Vale por una sopita wantán + chaufa',
+                text: 'Para que nadie en tu casa te la robe esta vez. Vamos por una buena sopa wantán de entrada y su chaufa, como debe ser. Cero excusas de \'ya me llené\', te la acabas.'
+            },
+            {
+                day: 3,
+                type: 'nota',
+                icon: '🐸',
+                title: 'Ciega',
+                text: 'A veces te da por decir tonterías de ti misma y la verdad no sé qué ves, porque no ves lo que yo veo. Eres linda, bonita, así como un sapito cachetoncito apachurrable. Ya deja de dudarlo.'
+            },
+            {
+                day: 4,
+                type: 'vale',
+                code: 'GABY-04',
+                icon: '🍫',
+                title: 'Vale por un chocolate medio amargo',
+                text: 'Normalmente el chocolate es mi ofrenda de disculpa cuando digo alguna tontería, pero este vale es de gratis, solo porque sí. Chocolate medio amargo de los que te gustan, entregado en persona.'
+            },
+            {
+                day: 5,
+                type: 'nota',
+                icon: '🥊',
+                title: 'Sobre lo tosca que eres',
+                text: 'Aunque siempre digas \'te voy a pegar\' o \'te voy a morder\' y te hagas la ruda, la verdad me gusta que seas así conmigo. Me hace sentir que ya hay confianza de verdad, que estás suelta y natural. Igual ya sabes: primero beso, después me dejo.'
+            },
+            {
+                day: 6,
+                type: 'vale',
+                code: 'GABY-06',
+                icon: '🦷',
+                title: 'Vale por una mordida oficial (con condición)',
+                text: 'Tienes permiso para morderme el cachete o el brazo (suavecito nomás, sin dejar herida porfa, que luego digo que fue mi gato). Condición obligatoria: primero me das un besito. No es chantaje, es condicionamiento.'
+            },
+            {
+                day: 7,
+                type: 'nota',
+                icon: '🥺',
+                title: 'Cuando te pones tierna',
+                text: 'Pasa algo raro cuando te pones en modo tierna y mandas tus audios o fotos: literalmente me quedo sin saber qué opinar. Me trabo. Así que stop, no seas tan linda porque me dejas sin palabras.'
+            },
+            {
+                day: 8,
+                type: 'vale',
+                code: 'GABY-08',
+                icon: '🎬',
+                title: 'Vale por ver Avatar juntos',
+                text: 'Para ver Avatar tranquilos, sin estar como indigentes en un parque jajaja. Yo pongo los snacks (sí, aunque te estreses eligiendo, esta vez decido yo) y si se hace tarde la vemos en dos partes para que llegues bien a tu casa.'
+            },
+            {
+                day: 9,
+                type: 'nota',
+                icon: '💬',
+                title: 'No molestas',
+                text: 'Por si algún día amaneces pensando mal o creyendo que aburres: no molestas, nunca. Me agrada tu compañía y lo sabes. ¿Por qué me molestaría alguien con quien me río y la paso bien? No tiene sentido.'
+            },
+            {
+                day: 10,
+                type: 'vale',
+                code: 'GABY-10',
+                icon: '🎨',
+                title: 'Vale por tarde de pintura en el parque',
+                text: 'Vamos al parque a pintar tranquilos, hacemos concurso a ver quién dibuja menos feo. Prometo cuidar tu casaca para que no la perdamos dos cuadras atrás otra vez.'
+            },
+            {
+                day: 11,
+                type: 'nota',
+                icon: '🐾',
+                title: 'Canuto es mío (bueno, un ratito tuyo)',
+                text: 'Sé que siempre dices \'me voy a robar a Canuto\', y sigue estando 100% prohibido llevártelo en la mochila. Pero bueno, te dejo acariciarlo todo el rato que quieras cuando vengas. Él también te quiere (aunque yo más).'
+            },
+            {
+                day: 12,
+                type: 'vale',
+                code: 'GABY-12',
+                icon: '🍋',
+                title: 'Vale por ceviche con papita rellena',
+                text: 'Sé cómo te mueres por un buen ceviche con su papita rellena, así que cuando digas vamos a buscar uno bien bueno. Y de yapa, si hay pancito con pollo por ahí, también cae.'
+            },
+            {
+                day: 13,
+                type: 'nota',
+                icon: '💋',
+                title: 'Un \'lo siento\' más y te beso',
+                text: 'Ya te dije varias veces que no te disculpes por todo. Si algo te incomoda, si piensas algo raro o si te demoras en responder, tranquilo, lo conversamos y listo. Mejor hablarlo que asumir cosas. Y ya sabes la regla: un lo siento más y te beso.'
+            },
+            {
+                day: 14,
+                type: 'vale',
+                code: 'GABY-14',
+                icon: '🎧',
+                title: 'Vale por cena en Discord + tests random',
+                text: 'Cada uno con su cena en llamada privada de DC, compartiendo pantalla para ver videos, anime o hacer tests tontos de personalidad para ver si eres el maestro Oogway o Shifu. Prometo no quedarme dormido esta vez (o intentar).'
+            },
+            {
+                day: 15,
+                type: 'nota',
+                icon: '✨',
+                title: 'Géminis × Cáncer',
+                text: 'Hasta Meta AI quiso meternos cizaña con eso de los signos (qué inútil esa IA, me cae mal), pero al final mira acá estamos. Igual si te pones a discutir con signos, yo ya gané.'
+            },
+            {
+                day: 16,
+                type: 'vale',
+                code: 'GABY-16',
+                icon: '🧴',
+                title: 'Vale por sesión de skincare coreano',
+                text: 'Ya que tanto envidias mis pestañas y yo tu cutis, me dejo que me hagas skincare con tus productos coreanos. Pero sin quitarme la ceja cuando me descuide, por favor, controla esos pensamientos de madrugada.'
+            },
+            {
+                day: 17,
+                type: 'nota',
+                icon: '🚗',
+                title: 'Tarde pero seguro',
+                text: 'Soy despistado, a veces me pierdo en el tiempo haciendo mis cosas de la u o me pierdo buscando tu esquina con el auto jajaja. Pero cuando te digo que voy, voy. Y si me tardo, ya sabes que tienes permiso para putearme (aunque nunca lo hagas).'
+            },
+            {
+                day: 18,
+                type: 'vale',
+                code: 'GABY-18',
+                icon: '🫂',
+                title: 'Vale por un \'chumchum\' gratis + abrazo',
+                text: 'Sigo insistiendo en que los golpes suenan pum pum o tum tum, no \'chumchum\', pero bueno, válido. Tienes un vale por un chumchum amistoso seguido de un abacho largo (sin balazo).'
+            },
+            {
+                day: 19,
+                type: 'nota',
+                icon: '🎵',
+                title: 'Tu playlist y la mía',
+                text: 'Me gusta cuando nos pasamos canciones de la nada. Tú con tu salsa, música criolla o Wave to Earth cuando te sientes uwu, y yo pasándote Latin Mafia o Daniel Caesar. Cuando escucho las que me mandas me acuerdo de ti.'
+            },
+            {
+                day: 20,
+                type: 'vale',
+                code: 'GABY-20',
+                icon: '🍦',
+                title: 'Vale por Happy Land o columpios + helado',
+                text: 'Saca esa tarjeta de Happy Land que todavía guardas o nos vamos a un parque con columpios a pasar el rato sin planificar tanto para no paniquearnos. Yo invito los helados después.'
+            },
+            {
+                day: 21,
+                type: 'nota',
+                icon: '😈',
+                title: 'Pórtate mal (un poquito nomás)',
+                text: 'Te dije \'pórtate bien\' y te enojaste diciendo que no quieres jajaja. Está bien, pórtate mal entonces, pero conmigo. Eso sí: come a tus horas, abrígate cuando hace frío y duerme antes de las 5 am aunque sea un día.'
+            },
+            {
+                day: 22,
+                type: 'vale',
+                code: 'GABY-22',
+                icon: '🍿',
+                title: 'Vale por ver \'Quiero comerme tu páncreas\' en persona',
+                text: 'Quedamos en que esa no se ve por llamada porque es muy triste, así que este vale es para verla juntos en persona. Yo pongo los pañuelos, los abrazos y la comida rica para subir el ánimo después.'
+            },
+            {
+                day: 23,
+                type: 'vale',
+                code: 'GABY-23',
+                icon: '🥭',
+                title: 'Vale por un manguito + 3 besos pendientes',
+                text: 'Tu auto premio en versión mango bien rico, más los 3 besos que siempre quedan en deuda cuando me pongo chistoso. Canjeable al toque apenas nos veamos.'
+            },
+            {
+                day: 24,
+                type: 'nota',
+                icon: '💕',
+                title: 'Gracias por estar acá, Jhaz',
+                text: 'No soy el más poético ni el más cursi, ya sabes que a veces soy medio seco, pero todo lo que siento es de verdad. Me encanta pasar el tiempo contigo, reírnos de tonterías, hablar hasta la madrugada y molestarnos todo el día. Te quiero mucho, Gabycita. Ven que te voy a besar. Muak.'
+            }
+        ];
+
+        // =========================================================================
+        // 2. ESTADO Y PERSISTENCIA (localStorage)
+        // =========================================================================
+        const STORAGE_KEY = 'calendario_gabycita_joan_v2';
+
+        let state = {
+            openedDays: [],
+            redeemedVouchers: [],
+            realDateMode: false,
+            soundEnabled: true
+        };
+
+        let audioCtx = null;
+        let currentModalDay = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.openedDays = Array.isArray(parsed.openedDays) ? parsed.openedDays : [];
+                    state.redeemedVouchers = Array.isArray(parsed.redeemedVouchers) ? parsed.redeemedVouchers : [];
+                    state.realDateMode = Boolean(parsed.realDateMode);
+                    state.soundEnabled = parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true;
+                }
+            } catch (e) {
+                console.warn('No se pudo cargar el estado guardado:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('No se pudo guardar el estado:', e);
+            }
+        }
+
+        function isDayLocked(day) {
+            if (!state.realDateMode) return false;
+            const now = new Date();
+            const month = now.getMonth(); // 11 = diciembre (0-indexed)
+            const currentDay = now.getDate();
+            if (month === 11) {
+                return day > currentDay;
+            }
+            return true;
+        }
+
+        // =========================================================================
+        // 3. SONIDOS SUAVES (Web Audio API)
+        // =========================================================================
+        function playChime(type = 'open') {
+            if (!state.soundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const notes = type === 'redeem'
+                    ? [523.25, 659.25, 783.99, 1046.5]
+                    : [587.33, 880.0];
+
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.48);
+                });
+            } catch (e) {
+                console.warn('Audio no disponible:', e);
+            }
+        }
+
+        // =========================================================================
+        // 4. UTILIDADES (Toasts, Portapapeles, Confeti)
+        // =========================================================================
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-2xl bg-vino-900/95 border border-champan/45 text-crema text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-md text-center transition-all duration-300 opacity-0 translate-y-3';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-3');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function copyTextToClipboard(text, btnElement = null) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('¡Copiado! Listo para pegárselo a Joan en WhatsApp 💬💕');
+                if (btnElement) {
+                    const original = btnElement.innerHTML;
+                    btnElement.innerHTML = '<span>✅ ¡Copiado!</span>';
+                    setTimeout(() => { btnElement.innerHTML = original; }, 1800);
+                }
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente, inténtalo de nuevo 💕');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function triggerBurst(x, y, count = 16) {
+            const symbols = ['💕', '✨', '🌸', '💛', '💖'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const dist = 55 + Math.random() * 85;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 25;
+                const rot = (Math.random() - 0.5) * 120;
+
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.setProperty('--tx', `${tx}px`);
+                el.style.setProperty('--ty', `${ty}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
+            }
+        }
+
+        function getVoucherCode(day) {
+            const found = CALENDAR_DAYS.find(d => d.day === day);
+            return (found && found.code) ? found.code : `GABY-${String(day).padStart(2, '0')}`;
+        }
+
+        function isVoucherType(type) {
+            return type === 'vale';
+        }
+
+        // =========================================================================
+        // 5. RENDERIZADO DE LA INTERFAZ
+        // =========================================================================
+        function updateStatsAndControls() {
+            const openedCount = state.openedDays.length;
+            const redeemedCount = state.redeemedVouchers.length;
+            const discoveredVouchers = CALENDAR_DAYS.filter(
+                d => isVoucherType(d.type) && state.openedDays.includes(d.day)
+            ).length;
+
+            document.getElementById('opened-counter').textContent = `${openedCount} / 24 abiertos`;
+            document.getElementById('progress-bar').style.width = `${(openedCount / 24) * 100}%`;
+            document.getElementById('redeemed-counter').textContent = `${redeemedCount} ${redeemedCount === 1 ? 'vale canjeado' : 'vales canjeados'}`;
+            document.getElementById('vouchers-badge').textContent = discoveredVouchers;
+
+            document.getElementById('mode-icon').textContent = state.realDateMode ? '📅' : '🔓';
+            document.getElementById('mode-text').textContent = state.realDateMode ? 'Modo Fecha Real' : 'Modo Libre';
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔔' : '🔕';
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            CALENDAR_DAYS.forEach(item => {
+                const opened = state.openedDays.includes(item.day);
+                const redeemed = state.redeemedVouchers.includes(item.day);
+                const locked = isDayLocked(item.day);
+                const isDay24 = item.day === 24;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = [
+                    'door-card relative rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between min-h-[138px] sm:min-h-[154px] text-center group focus:outline-none focus:ring-2 focus:ring-champan/70',
+                    opened ? 'door-opened' : '',
+                    isDay24 ? 'door-special' : '',
+                    locked ? 'door-locked' : 'cursor-pointer'
+                ].join(' ');
+
+                // Etiqueta superior
+                let topBadge = '';
+                if (isDay24) {
+                    topBadge = `<span class="text-[10px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full bg-champan/20 text-champan border border-champan/45">24 Dic ✨</span>`;
+                } else if (locked) {
+                    topBadge = `<span class="text-xs text-crema/45">🔒</span>`;
+                } else if (opened) {
+                    const labelText = isVoucherType(item.type) ? (redeemed ? 'Vale ✨' : '🎟️ Vale') : '💌 Nota';
+                    const labelColor = isVoucherType(item.type)
+                        ? (redeemed ? 'bg-champan/25 text-champan border-champan/40' : 'bg-rosita/20 text-rosita border-rosita/40')
+                        : 'bg-crema/10 text-crema/85 border-crema/20';
+                    topBadge = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${labelColor}">${labelText}</span>`;
+                } else {
+                    topBadge = `<span class="text-[10px] uppercase tracking-widest text-champan/45 font-medium">Dic</span>`;
+                }
+
+                // Sello de lacre si ya fue abierta
+                const sealHtml = opened
+                    ? `<div class="wax-seal absolute -top-2 -right-2 w-7 h-7 rounded-full flex items-center justify-center text-[11px] text-crema" title="Sorpresa abierta">♥</div>`
+                    : '';
+
+                card.innerHTML = `
+                    ${sealHtml}
+                    <div class="w-full flex justify-center">${topBadge}</div>
+                    <div class="my-1.5 flex flex-col items-center">
+                        <span class="font-serif text-3xl sm:text-4xl font-bold ${isDay24 ? 'text-champan' : 'text-crema'} group-hover:text-champan transition-colors leading-none">
+                            ${item.day}
+                        </span>
+                    </div>
+                    <div class="text-xl sm:text-2xl transition-transform duration-300 group-hover:scale-115">
+                        ${locked ? '🎁' : item.icon}
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    if (locked) {
+                        showToast('Aguanta, todavía no toca ese día 👀');
+                        return;
+                    }
+                    const rect = card.getBoundingClientRect();
+                    openDayModal(item.day, rect.left + rect.width / 2, rect.top + rect.height / 2);
+                });
+
+                grid.appendChild(card);
+            });
+
+            updateStatsAndControls();
+        }
+
+        // =========================================================================
+        // 6. MODAL DE CADA DÍA (Nota de Joan vs Vale Canjeable)
+        // =========================================================================
+        function openDayModal(dayNumber, burstX = null, burstY = null) {
+            const item = CALENDAR_DAYS.find(d => d.day === dayNumber);
+            if (!item) return;
+
+            currentModalDay = dayNumber;
+
+            // Marcar como abierto si no lo estaba
+            const wasNew = !state.openedDays.includes(dayNumber);
+            if (wasNew) {
+                state.openedDays.push(dayNumber);
+                saveState();
+                renderCalendar();
+            }
+
+            playChime('open');
+            if (burstX !== null && burstY !== null) {
+                triggerBurst(burstX, burstY, isVoucherType(item.type) ? 18 : 14);
+            }
+
+            renderDayModalContent(item);
+
+            const modal = document.getElementById('day-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderDayModalContent(item) {
+            const container = document.getElementById('day-modal-content');
+            const isVoucher = isVoucherType(item.type);
+            const isSpecial = item.type === 'vale-especial';
+            const isRedeemed = state.redeemedVouchers.includes(item.day);
+
+            const prevDay = item.day > 1 && !isDayLocked(item.day - 1) ? item.day - 1 : null;
+            const nextDay = item.day < 24 && !isDayLocked(item.day + 1) ? item.day + 1 : null;
+
+            const navHtml = `
+                <div class="mt-5 pt-4 border-t ${isVoucher ? 'border-amber-900/15' : 'border-rose-900/15'} flex items-center justify-between gap-2">
+                    <button id="modal-prev" type="button" ${prevDay ? '' : 'disabled'}
+                        class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${prevDay ? 'text-vino-900 hover:bg-vino-900/10 cursor-pointer' : 'text-vino-900/30 cursor-not-allowed'}">
+                        ← Anterior
+                    </button>
+                    <button id="modal-close-bottom" type="button"
+                        class="px-4 py-1.5 rounded-xl bg-vino-900/10 hover:bg-vino-900/20 text-vino-900 text-xs sm:text-sm font-semibold transition-all">
+                        Cerrar
+                    </button>
+                    <button id="modal-next" type="button" ${nextDay ? '' : 'disabled'}
+                        class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${nextDay ? 'text-vino-900 hover:bg-vino-900/10 cursor-pointer' : 'text-vino-900/30 cursor-not-allowed'}">
+                        Siguiente →
+                    </button>
+                </div>
+            `;
+
+            if (!isVoucher) {
+                // ESTILO 1: NOTA ROMÁNTICA DE JOAN
+                container.innerHTML = `
+                    <div class="bg-crema text-vino-950 rounded-3xl p-6 sm:p-8 border-2 border-rosita/70 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rosita via-champan to-rosita"></div>
+                        <button id="modal-close-top" type="button" aria-label="Cerrar"
+                            class="absolute top-4 right-4 w-8 h-8 rounded-full bg-vino-900/10 hover:bg-vino-900/20 text-vino-900 flex items-center justify-center text-sm transition-colors">
+                            ✕
+                        </button>
+
+                        <div class="text-center mb-5">
+                            <span class="inline-block text-xs uppercase tracking-widest font-bold text-vino-700 bg-rosita/25 px-3 py-1 rounded-full mb-3">
+                                Día ${item.day} de Diciembre • Nota para ti
+                            </span>
+                            <div class="text-4xl mb-2">${item.icon}</div>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-vino-900 leading-snug">
+                                ${item.title}
+                            </h2>
+                        </div>
+
+                        <div class="bg-white/75 rounded-2xl p-5 border border-rosita/30 shadow-inner">
+                            <p class="text-sm sm:text-base text-vino-950/90 leading-relaxed font-medium">
+                                ${item.text}
+                            </p>
+                        </div>
+
+                        <div class="mt-5 text-right pr-2">
+                            <p class="font-script text-2xl sm:text-3xl text-vino-700">— Joan 💕</p>
+                        </div>
+
+                        ${navHtml}
+                    </div>
+                `;
+            } else {
+                // ESTILO 2: VALE CANJEABLE (o Vale Especial Día 24)
+                const code = getVoucherCode(item.day);
+                container.innerHTML = `
+                    <div class="ticket-card text-vino-950 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="ticket-notch-left"></div>
+                        <div class="ticket-notch-right"></div>
+
+                        <button id="modal-close-top" type="button" aria-label="Cerrar"
+                            class="absolute top-4 right-4 w-8 h-8 rounded-full bg-vino-900/10 hover:bg-vino-900/20 text-vino-900 flex items-center justify-center text-sm transition-colors z-10">
+                            ✕
+                        </button>
+
+                        <!-- Encabezado del Vale -->
+                        <div class="text-center pb-4 border-b-2 border-dashed border-amber-700/25">
+                            <span class="inline-block text-[11px] uppercase tracking-widest font-bold ${isSpecial ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' : 'bg-champan/45 text-vino-900'} px-3 py-1 rounded-full mb-2.5">
+                                ${isSpecial ? '🎄 Día 24 • Vale Especial de Nochebuena ✨' : `🎟️ Día ${item.day} de Diciembre • Vale Canjeable`}
+                            </span>
+                            <div class="text-4xl mb-1.5">${item.icon}</div>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-vino-900 leading-snug">
+                                ${item.title}
+                            </h2>
+                        </div>
+
+                        <!-- Cuerpo del Vale -->
+                        <div class="py-5 relative">
+                            <p class="text-sm sm:text-base text-vino-950/90 leading-relaxed font-medium text-center">
+                                ${item.text}
+                            </p>
+
+                            ${isRedeemed ? `
+                                <div class="mt-4 flex justify-center">
+                                    <div class="stamp-redeemed px-5 py-1.5 rounded-xl font-serif font-bold tracking-widest text-base sm:text-lg uppercase">
+                                        ¡CANJEADO! ✨
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Código y Validez -->
+                        <div class="bg-vino-900/5 rounded-xl px-4 py-2.5 mb-5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-vino-800 border border-amber-800/15">
+                            <span class="font-mono font-bold tracking-wider">${code}</span>
+                            <span class="font-medium">Válido sin fecha de vencimiento • Solo con Joan</span>
+                        </div>
+
+                        <!-- Botones del Vale -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                            ${!isRedeemed ? `
+                                <button id="btn-redeem-voucher" type="button"
+                                    class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-vino-800 to-vino-700 hover:from-vino-700 hover:to-vino-800 text-crema font-bold text-sm shadow-lg transition-all active:scale-95">
+                                    ✨ Canjear este vale
+                                </button>
+                            ` : ''}
+                            <button id="btn-copy-whatsapp" type="button"
+                                class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <span>📋 Copiar para WhatsApp</span>
+                            </button>
+                        </div>
+
+                        ${navHtml}
+                    </div>
+                `;
+
+                const redeemBtn = document.getElementById('btn-redeem-voucher');
+                if (redeemBtn) {
+                    redeemBtn.addEventListener('click', (e) => {
+                        if (!state.redeemedVouchers.includes(item.day)) {
+                            state.redeemedVouchers.push(item.day);
+                            saveState();
+                            renderCalendar();
+                            playChime('redeem');
+                            const rect = redeemBtn.getBoundingClientRect();
+                            triggerBurst(rect.left + rect.width / 2, rect.top, 24);
+                            renderDayModalContent(item);
+                            showToast('¡Vale canjeado! Ya puedes avisarle a Joan por WhatsApp 💕');
+                        }
+                    });
+                }
+
+                const copyBtn = document.getElementById('btn-copy-whatsapp');
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', () => {
+                        const msg = `Oye Joan, acabo de canjear el Día ${item.day}: ${item.title} (Código: ${code}). Anda alistándote, sin excusas 👀💕`;
+                        copyTextToClipboard(msg, copyBtn);
+                    });
+                }
+            }
+
+            // Listeners de navegación y cierre
+            document.getElementById('modal-close-top').addEventListener('click', closeDayModal);
+            document.getElementById('modal-close-bottom').addEventListener('click', closeDayModal);
+
+            if (prevDay) {
+                document.getElementById('modal-prev').addEventListener('click', () => openDayModal(prevDay));
+            }
+            if (nextDay) {
+                document.getElementById('modal-next').addEventListener('click', () => openDayModal(nextDay));
+            }
+        }
+
+        function closeDayModal() {
+            const modal = document.getElementById('day-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentModalDay = null;
+        }
+
+        // =========================================================================
+        // 7. MODAL DE "MIS VALES"
+        // =========================================================================
+        function openVouchersModal() {
+            const list = document.getElementById('vouchers-list');
+            const discovered = CALENDAR_DAYS.filter(
+                d => isVoucherType(d.type) && state.openedDays.includes(d.day)
+            );
+
+            if (discovered.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10 px-4">
+                        <div class="text-4xl mb-3">🎁</div>
+                        <p class="font-serif text-lg text-champan mb-1">Aún no has descubierto ningún vale</p>
+                        <p class="text-sm text-crema/70">Abre las casillas del calendario para encontrar todos tus vales especiales 💕</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = discovered.map(v => {
+                    const isRedeemed = state.redeemedVouchers.includes(v.day);
+                    const code = getVoucherCode(v.day);
+                    return `
+                        <div class="p-4 rounded-2xl bg-vino-950/65 border ${isRedeemed ? 'border-champan/40' : 'border-rosita/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <span class="text-2xl mt-0.5">${v.icon}</span>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-xs font-mono text-champan/80">${code}</span>
+                                        <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold ${isRedeemed ? 'bg-champan/20 text-champan' : 'bg-rosita/20 text-rosita'}">
+                                            ${isRedeemed ? 'Canjeado ✨' : 'Pendiente'}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-serif text-base font-bold text-crema mt-0.5">Día ${v.day}: ${v.title}</h4>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" data-copy-day="${v.day}"
+                                    class="px-3 py-2 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-xs font-semibold text-white transition-all">
+                                    📋 Copiar
+                                </button>
+                                <button type="button" data-open-day="${v.day}"
+                                    class="px-3.5 py-2 rounded-xl bg-vino-800 hover:bg-vino-700 border border-champan/25 text-xs font-semibold text-crema transition-all">
+                                    ${isRedeemed ? 'Ver vale' : 'Canjear →'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                list.querySelectorAll('[data-open-day]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const day = Number(btn.getAttribute('data-open-day'));
+                        closeVouchersModal();
+                        openDayModal(day);
+                    });
+                });
+
+                list.querySelectorAll('[data-copy-day]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const day = Number(btn.getAttribute('data-copy-day'));
+                        const item = CALENDAR_DAYS.find(d => d.day === day);
+                        const code = getVoucherCode(day);
+                        const msg = `Oye Joan, acabo de canjear el Día ${item.day}: ${item.title} (Código: ${code}). Anda alistándote, sin excusas 👀💕`;
+                        copyTextToClipboard(msg, btn);
+                    });
+                });
+            }
+
+            const modal = document.getElementById('vouchers-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVouchersModal() {
+            const modal = document.getElementById('vouchers-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 8. GUIRNALDA DE LUCECITAS Y CANVAS DE PARTÍCULAS
+        // =========================================================================
+        function initFairyLights() {
+            const container = document.getElementById('fairy-bulbs');
+            const count = window.innerWidth < 640 ? 14 : 26;
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('span');
+                bulb.className = `bulb ${i % 2 === 0 ? 'gold' : 'pink'}`;
+                bulb.style.animationDelay = `${(i * 0.27) % 3}s`;
+                container.appendChild(bulb);
+            }
+        }
+
+        function initParticlesCanvas() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                const count = Math.min(48, Math.floor((width * height) / 26000));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    const rand = Math.random();
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: 1.2 + Math.random() * 2.4,
+                        speedY: 0.18 + Math.random() * 0.42,
+                        speedX: (Math.random() - 0.5) * 0.25,
+                        opacity: 0.2 + Math.random() * 0.55,
+                        kind: rand < 0.55 ? 'gold' : (rand < 0.85 ? 'snow' : 'heart'),
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function drawHeart(x, y, size, alpha) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.fillStyle = `rgba(244, 167, 187, ${alpha})`;
+                ctx.beginPath();
+                ctx.moveTo(0, size * 0.3);
+                ctx.bezierCurveTo(-size, -size * 0.4, -size * 0.5, -size * 1.2, 0, -size * 0.45);
+                ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.4, 0, size * 0.3);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.phase) * 0.12;
+                    p.phase += 0.015;
+
+                    if (p.y > height + 10) {
+                        p.y = -10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    if (p.kind === 'gold') {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(243, 210, 153, ${p.opacity})`;
+                        ctx.fill();
+                    } else if (p.kind === 'snow') {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 248, 245, ${p.opacity * 0.7})`;
+                        ctx.fill();
+                    } else {
+                        drawHeart(p.x, p.y, p.r * 2.2, p.opacity * 0.75);
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            resize();
+            createParticles();
+            animate();
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+                initFairyLights();
+            });
+        }
+
+        // =========================================================================
+        // 9. INICIALIZACIÓN Y EVENTOS GLOBALES
+        // =========================================================================
+        window.onload = function () {
+            loadState();
+            initFairyLights();
+            initParticlesCanvas();
+            renderCalendar();
+
+            // Botón Mis Vales
+            document.getElementById('btn-my-vouchers').addEventListener('click', openVouchersModal);
+            document.getElementById('close-vouchers-modal').addEventListener('click', closeVouchersModal);
+
+            // Alternar Modo Libre / Modo Fecha Real
+            document.getElementById('btn-toggle-mode').addEventListener('click', () => {
+                state.realDateMode = !state.realDateMode;
+                saveState();
+                renderCalendar();
+                showToast(
+                    state.realDateMode
+                        ? '📅 Modo Fecha Real activado (1-24 de diciembre)'
+                        : '🔓 Modo Libre activado: puedes explorar los 24 días 💕'
+                );
+            });
+
+            // Alternar Sonido
+            document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+                state.soundEnabled = !state.soundEnabled;
+                saveState();
+                updateStatsAndControls();
+                if (state.soundEnabled) playChime('open');
+                showToast(state.soundEnabled ? '🔔 Sonido activado' : '🔕 Sonido silenciado');
+            });
+
+            // Reiniciar progreso (con modal de confirmación)
+            const confirmModal = document.getElementById('confirm-modal');
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+            });
+            document.getElementById('cancel-reset').addEventListener('click', () => {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            });
+            document.getElementById('confirm-reset').addEventListener('click', () => {
+                state.openedDays = [];
+                state.redeemedVouchers = [];
+                saveState();
+                renderCalendar();
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+                showToast('Calendario reiniciado. ¡Listo para volver a abrirlo! ✨');
+            });
+
+            // Cerrar modales al hacer clic fuera
+            document.getElementById('day-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'day-modal') closeDayModal();
+            });
+            document.getElementById('vouchers-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'vouchers-modal') closeVouchersModal();
+            });
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target.id === 'confirm-modal') {
+                    confirmModal.classList.add('hidden');
+                    confirmModal.classList.remove('flex');
+                }
+            });
+
+            // Tecla Escape para cerrar modales
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDayModal();
+                    closeVouchersModal();
+                    confirmModal.classList.add('hidden');
+                    confirmModal.classList.remove('flex');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
